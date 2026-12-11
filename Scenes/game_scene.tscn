@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bpknf25taulhj"]
+
+[ext_resource type="Script" uid="uid://1uwejvccm1q6" path="res://Scripts/game_scene.gd" id="1_b6fju"]
+[ext_resource type="Texture2D" uid="uid://cvsxwyaag3oc7" path="res://icon.svg" id="1_x87qo"]
+[ext_resource type="PackedScene" uid="uid://bouma6pvgqcsq" path="res://Scenes/enemy.tscn" id="2_1ixah"]
+[ext_resource type="PackedScene" uid="uid://comjaldsmh0b" path="res://Scenes/player_scene.tscn" id="2_b6fju"]
+[ext_resource type="PackedScene" uid="uid://blrxki82hxaba" path="res://Scenes/killzone.tscn" id="4_fiftr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ke71m"]
+size = Vector2(115, 119.5)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ke71m"]
+
+[node name="Game_Scene" type="Node2D" unique_id=1143870009]
+script = ExtResource("1_b6fju")
+
+[node name="Enemy" parent="." unique_id=1038233590 instance=ExtResource("2_1ixah")]
+position = Vector2(-93, -6)
+
+[node name="Player_Scene" parent="." unique_id=1824064466 instance=ExtResource("2_b6fju")]
+position = Vector2(-581, -298)
+
+[node name="Camera2D" type="Camera2D" parent="Player_Scene" unique_id=1683421071]
+limit_bottom = 200
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1620500251]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=607447070]
+position = Vector2(92, 146)
+scale = Vector2(6.5199986, 1)
+texture = ExtResource("1_x87qo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2102489418]
+position = Vector2(91.5, 144.25)
+scale = Vector2(6.5199986, 1)
+shape = SubResource("RectangleShape2D_ke71m")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=746756892]
+position = Vector2(-707, -131)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1940060674]
+position = Vector2(92, 146)
+scale = Vector2(6.5199986, 1)
+texture = ExtResource("1_x87qo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1100489513]
+position = Vector2(91.5, 144.25)
+scale = Vector2(6.5199986, 1)
+shape = SubResource("RectangleShape2D_ke71m")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1861975298]
+position = Vector2(98, -134)
+scale = Vector2(0.19999939, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=499984990]
+position = Vector2(92, 146)
+scale = Vector2(6.5199986, 1)
+texture = ExtResource("1_x87qo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=2042611644]
+position = Vector2(91.5, 144.25)
+scale = Vector2(6.5199986, 1)
+shape = SubResource("RectangleShape2D_ke71m")
+
+[node name="Killzone" parent="." unique_id=461314051 instance=ExtResource("4_fiftr")]
+position = Vector2(245, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1317656517]
+shape = SubResource("WorldBoundaryShape2D_ke71m")

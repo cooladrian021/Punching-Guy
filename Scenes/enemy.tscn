@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bouma6pvgqcsq"]
+
+[ext_resource type="Texture2D" uid="uid://cvsxwyaag3oc7" path="res://icon.svg" id="1_1f0kj"]
+[ext_resource type="Script" uid="uid://0jqq0hungl1" path="res://Scenes/enemy.gd" id="1_afpow"]
+[ext_resource type="PackedScene" uid="uid://blrxki82hxaba" path="res://Scenes/killzone.tscn" id="2_afpow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ixah"]
+size = Vector2(100, 87)
+
+[node name="Enemy" type="Node2D" unique_id=1038233590]
+script = ExtResource("1_afpow")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=804786068]
+texture = ExtResource("1_1f0kj")
+
+[node name="Killzone" parent="." unique_id=461314051 instance=ExtResource("2_afpow")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=2006357482]
+position = Vector2(4.000004, -4)
+scale = Vector2(1.6511933, 1.554257)
+shape = SubResource("RectangleShape2D_1ixah")
+
+[node name="RayCast_Right" type="RayCast2D" parent="." unique_id=115306697]
+target_position = Vector2(10, 0)
+
+[node name="RayCast_Left" type="RayCast2D" parent="." unique_id=517649342]
+target_position = Vector2(-10, 0)
