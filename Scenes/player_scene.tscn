@@ -3,9 +3,49 @@
 [ext_resource type="Script" uid="uid://bc07kggcwbn7r" path="res://Scripts/player_scene.gd" id="1_7cibt"]
 [ext_resource type="Texture2D" uid="uid://cvsxwyaag3oc7" path="res://icon.svg" id="1_8tj53"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ke71m"]
+radius = 58.512856
+height = 117.02571
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6h5vk"]
 radius = 49.0
 height = 146.0
+
+[sub_resource type="Animation" id="Animation_7cibt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Fist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(37, 22.000002)]
+}
+
+[sub_resource type="Animation" id="Animation_e13mc"]
+resource_name = "punch"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/Fist:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(30, 22), Vector2(100, 22), Vector2(30, 22)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q0huo"]
+_data = {
+&"RESET": SubResource("Animation_7cibt"),
+&"punch": SubResource("Animation_e13mc")
+}
 
 [node name="Player_Scene" type="Node2D" unique_id=1824064466]
 
@@ -16,6 +56,25 @@ script = ExtResource("1_7cibt")
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=814290935]
 texture = ExtResource("1_8tj53")
 
+[node name="Fist" type="Sprite2D" parent="CharacterBody2D/Sprite2D" unique_id=1402020956]
+position = Vector2(37, 22.000002)
+scale = Vector2(0.5297981, 0.2400018)
+texture = ExtResource("1_8tj53")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D/Sprite2D/Fist" unique_id=84584928]
+scale = Vector2(1, 1.0000001)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="CharacterBody2D/Sprite2D/Fist/Area2D" unique_id=758377083]
+scale = Vector2(1, 1.0000001)
+shape = SubResource("CapsuleShape2D_ke71m")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1815754303]
 position = Vector2(0, -2)
 shape = SubResource("CapsuleShape2D_6h5vk")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1415993579]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody2D" unique_id=1239010383]
+libraries/ = SubResource("AnimationLibrary_q0huo")

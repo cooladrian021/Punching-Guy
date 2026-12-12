@@ -13,3 +13,6 @@ func _process(delta: float) -> void:
 	if ray_cast_left.is_colliding():
 		direction = 1
 	position.x += direction * SPEED * delta
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	queue_free()

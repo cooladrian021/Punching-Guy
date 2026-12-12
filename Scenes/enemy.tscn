@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ixah"]
 size = Vector2(100, 87)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ke71m"]
+radius = 90.005554
+
 [node name="Enemy" type="Node2D" unique_id=1038233590]
 script = ExtResource("1_afpow")
 
@@ -19,9 +22,21 @@ texture = ExtResource("1_1f0kj")
 position = Vector2(4.000004, -4)
 scale = Vector2(1.6511933, 1.554257)
 shape = SubResource("RectangleShape2D_1ixah")
+debug_color = Color(0.8641082, 0.32651544, 0.3930127, 0.41960785)
 
 [node name="RayCast_Right" type="RayCast2D" parent="." unique_id=115306697]
-target_position = Vector2(10, 0)
+position = Vector2(0, 60)
+target_position = Vector2(100, 0)
 
 [node name="RayCast_Left" type="RayCast2D" parent="." unique_id=517649342]
-target_position = Vector2(-10, 0)
+position = Vector2(0, 60)
+target_position = Vector2(-100, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1324937892]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=450293205]
+shape = SubResource("CircleShape2D_ke71m")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
